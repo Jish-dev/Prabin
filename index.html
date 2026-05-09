@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prabin</title>
+    <link rel="icon" type="image/png" href="P-LOGO.jpg">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ==================== VARIABLES ==================== */
+        :root {
+            --primary-font: 'Outfit', 'Poppins', sans-serif;
+            
+            /* Dark Theme (Default) */
+            --bg-color: #050505;
+            --text-color: #f8f9fa;
+            --accent-color: #e50914; /* Cinematic Red */
+            --accent-hover: #ff0f1c;
+            --accent-glow: rgba(229, 9, 20, 0.5);
+            --alt-bg: #0a0a0a;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --muted-text: #888888;
+        }
+
+        /* Light Theme Variables */
+        body.light-mode {
+            --bg-color: #f0f2f5;
+            --text-color: #0f0f0f;
+            --accent-color: #d90429; 
+            --accent-hover: #ef233c;
+            --accent-glow: rgba(217, 4, 41, 0.4);
+            --alt-bg: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(0, 0, 0, 0.05);
+            --muted-text: #666666;
+        }
+
+        /* ==================== GLOBAL STYLES ==================== */
+        body {
+            font-family: var(--primary-font);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s ease;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        a { text-decoration: none; color: var(--text-color); transition: color 0.3s ease; }
+        a:hover { color: var(--accent-color); }
+
+        .text-accent { color: var(--accent-color) !important; text-shadow: 0 0 15px var(--accent-glow); }
+        .text-muted-custom { color: var(--muted-text) !important; }
+        .section-padding { padding: 120px 0; position: relative; }
+        .alt-bg { background-color: var(--alt-bg); }
+        .max-w-800 { max-width: 800px; }
+        .cursor-pointer { cursor: pointer; }
+
+        /* ==================== GLASSMORPHISM ==================== */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+        }
+
+        body.light-mode .glass-panel {
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .navbar-brand { font-size: 1.8rem; letter-spacing: 1px; color: var(--text-color) !important; }
+        .navbar-brand span { color: var(--accent-color); }
+        .nav-link { font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; margin: 0 10px; color: var(--text-color) !important; }
+        .nav-link:hover { color: var(--accent-color) !important; }
+        
+        .theme-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+            border-radius: 50%;
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            transition: 0.3s ease;
+        }
+        .theme-btn:hover { background: var(--accent-color); color: #fff; border-color: var(--accent-color); box-shadow: 0 0 15px var(--accent-glow); }
+
+        /* ==================== TYPOGRAPHY & BUTTONS ==================== */
+        .cinematic-text {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            background: linear-gradient(180deg, #ffffff 0%, #777777 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        body.light-mode .cinematic-text {
+            background: linear-gradient(180deg, #111111 0%, #555555 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tracking-wide { letter-spacing: 4px; text-transform: uppercase; font-size: 1rem; font-weight: 600; color: var(--muted-text); }
+
+        .btn-custom {
+            padding: 12px 32px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--accent-color);
+            color: #fff;
+            border: 1px solid var(--accent-color);
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn-primary-custom:hover {
+            background-color: var(--accent-hover);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-outline-custom {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-outline-custom:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            transform: translateY(-3px);
+        }
+
+        /* ==================== PRELOADER ==================== */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            z-index: 9999; display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.6s ease;
+        }
+
+        .loader-circle {
+            width: 60px; height: 60px;
+            border: 2px solid var(--glass-border);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            height: 100vh;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, var(--bg-color) 100%);
+            opacity: 0.8;
+        }
+
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.4), var(--bg-color));
+        }
+
+        /* ==================== ABOUT ==================== */
+        .about-img-wrapper { position: relative; }
+        .about-img-wrapper::before {
+            content: ''; position: absolute; top: -20px; left: -20px;
+            width: 100%; height: 100%; border: 2px solid var(--accent-color);
+            border-radius: 1rem; z-index: -1; transition: 0.4s ease;
+        }
+        .about-img-wrapper:hover::before { top: -10px; left: -10px; }
+
+        /* ==================== SKILLS ==================== */
+        .skill-box { margin-bottom: 1.5rem; }
+        .skill-box span { font-weight: 600; letter-spacing: 1px; font-size: 0.9rem; text-transform: uppercase; }
+        
+        .progress {
+            height: 6px;
+            background-color: var(--glass-border);
+            border-radius: 10px;
+            overflow: visible;
+            margin-top: 8px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, transparent, var(--accent-color));
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .progress-bar::after {
+            content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+            width: 12px; height: 12px; background: #fff;
+            border-radius: 50%; box-shadow: 0 0 10px #fff, 0 0 20px var(--accent-color);
+        }
+
+        .content{
+  font-weight: 800;
+  font-size: 30px;
+  text-shadow:
+    0 0 7px #ff7373,
+    0 0 10px #ff5b5b,
+    0 0 21px #c40808,
+    0 0 42px rgb(216, 18, 18),
+    0 0 82px rgb(255, 14, 14),
+    0 0 92px rgb(29, 5, 5),
+    0 0 102px rgb(12, 2, 2),
+    0 0 151px rgb(12, 0, 0);
+}
+
+        /* ==================== TIMELINE (EDU & EXP) ==================== */
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 2.5rem;
+            border-left: 2px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover {
+            border-left-color: var(--accent-color);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-color);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .timeline-date {
+            font-size: 0.95rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* ==================== PORTFOLIO ==================== */
+        .portfolio-item {
+            border-radius: 1rem;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+
+        .portfolio-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), filter 0.7s ease;
+            filter: grayscale(30%) brightness(0.8);
+        }
+
+        .portfolio-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+            opacity: 0; transition: opacity 0.4s ease; color: #fff;
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem;
+        }
+
+        .portfolio-item:hover img { transform: scale(1.05); filter: grayscale(0%) brightness(1); }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        
+        .portfolio-actions {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
+            display: flex; gap: 20px; align-items: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0;
+            z-index: 2;
+        }
+
+        .text-purpose{
+            color: red;
+            font-size: 18px;
+            text
+        }
+        
+        .portfolio-item:hover .portfolio-actions { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        
+        .portfolio-actions i, .portfolio-actions a { 
+            color: var(--accent-color); 
+            font-size: 3rem; 
+            transition: 0.3s ease; 
+        }
+        .portfolio-actions i:hover, .portfolio-actions a:hover { 
+            color: #fff; 
+            text-shadow: 0 0 15px var(--accent-glow); 
+            transform: scale(1.1);
+        }
+
+        /* The outer container that forms the animated glowing oval */
+    .animated-oval-wrapper {
+        display: inline-block;
+        padding: 30px 40px;
+        border-radius: 100px; /* Creates the large oval shape */
+        position: relative;
+        z-index: 1;
+        /* Glowing border and inner shadow */
+        border: 2px solid rgba(220, 53, 69, 0.4);
+        background: rgba(255, 255, 255, 0.02); /* Slight glass effect */
+        animation: pulse-glow 3s infinite alternate ease-in-out;
+    }
+
+    /* Keyframes for the glowing animation */
+    @keyframes pulse-glow {
+        0% {
+            box-shadow: 0 0 15px rgba(220, 53, 69, 0.2), inset 0 0 10px rgba(220, 53, 69, 0.2);
+            border-color: rgba(220, 53, 69, 0.3);
+        }
+        100% {
+            box-shadow: 0 0 35px rgba(220, 53, 69, 0.6), inset 0 0 20px rgba(220, 53, 69, 0.4);
+            border-color: rgba(220, 53, 69, 0.8);
+        }
+    }
+
+    /* Base styling for the oval buttons */
+    .btn-glowing-oval {
+        padding: 12px 30px;
+        border-radius: 50px; /* Creates the perfect pill/oval shape */
+        text-decoration: none;
+        font-weight: 500;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        text-align: center;
+        letter-spacing: 0.5px;
+        /* Applies the glowing animation directly to the buttons */
+        animation: pulse-button 2s infinite alternate ease-in-out;
+    }
+
+    /* Solid Red Button */
+    .btn-solid-glow {
+        background-color: #dc3545;
+        color: white;
+        border: 2px solid #dc3545;
+    }
+
+    .btn-solid-glow:hover {
+        background-color: #c82333;
+        color: white;
+        transform: translateY(-2px); /* Slight lift effect */
+    }
+
+    /* Transparent Outline Button */
+    .btn-outline-glow {
+        background-color: transparent;
+        color: #dc3545;
+        border: 2px solid #dc3545;
+    }
+
+    .btn-outline-glow:hover {
+        background-color: rgba(220, 53, 69, 0.1);
+        color: #dc3545;
+        transform: translateY(-2px);
+    }
+
+    /* Keyframes for the individual button glow */
+    @keyframes pulse-button {
+        0% {
+            /* Dimmer state */
+            box-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+            border-color: rgba(220, 53, 69, 0.5);
+        }
+        100% {
+            /* Brighter, glowing state */
+            box-shadow: 0 0 25px rgba(220, 53, 69, 0.9), inset 0 0 10px rgba(220, 53, 69, 0.4);
+            border-color: #dc3545;
+        }
+    }
+
+        /* ==================== SERVICES ==================== */
+        .service-card {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            transform: scaleX(0); transition: transform 0.4s ease;
+        }
+        .service-card:hover { transform: translateY(-10px); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .icon-wrapper {
+            width: 80px; height: 80px; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center;
+            background: var(--glass-border); border-radius: 50%; color: var(--accent-color);
+            font-size: 2rem; transition: 0.4s ease;
+        }
+        .service-card:hover .icon-wrapper { background: var(--accent-color); color: #fff; box-shadow: 0 0 20px var(--accent-glow); }
+
+        /* ==================== TESTIMONIALS ==================== */
+        .carousel-item { padding: 2rem 0; }
+        .carousel-item p { font-size: 1.25rem; font-weight: 300; line-height: 1.8; }
+        .carousel-control-prev, .carousel-control-next { width: 50px; height: 50px; background: var(--glass-border); border-radius: 50%; top: 50%; transform: translateY(-50%); opacity: 0.7; }
+        .carousel-control-prev:hover, .carousel-control-next:hover { background: var(--accent-color); opacity: 1; }
+
+        /* ==================== FORMS ==================== */
+        .custom-input {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+            border-radius: 12px;
+            padding: 15px 20px;
+            font-weight: 300;
+            transition: all 0.3s ease;
+        }
+
+        .custom-input::placeholder { color: var(--muted-text); }
+        .custom-input:focus {
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.1);
+            border-color: var(--accent-color);
+            color: var(--text-color);
+            outline: none;
+        }
+
+        /* ==================== SOCIALS & MISC ==================== */
+        .social-links a {
+            display: inline-flex; justify-content: center; align-items: center;
+            width: 50px; height: 50px; background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: 50%; margin: 0 10px; font-size: 1.2rem; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color); border-color: var(--accent-color);
+            color: #fff; transform: translateY(-5px); box-shadow: 0 10px 20px var(--accent-glow);
+        }
+
+        .scroll-top-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 50px; height: 50px; background: var(--accent-color);
+            color: #fff; border: none; border-radius: 50%;
+            display: none; z-index: 99; box-shadow: 0 4px 15px var(--accent-glow);
+            transition: 0.3s ease; font-size: 1.2rem;
+        }
+
+        .scroll-top-btn:hover { background: var(--accent-hover); transform: translateY(-5px) scale(1.1); }
+    </style>
+</head>
+<body class="dark-mode">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-nav" id="navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><span>P</span>RABIN.</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars fs-3" style="color: var(--text-color);"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
+                        <button id="theme-toggle" class="theme-btn">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container text-center position-relative z-1">
+            <p class="tracking-wide mb-3" data-aos="fade-down" data-aos-duration="1000">Introducing me</p>
+            <h1 class="cinematic-text" data-aos="zoom-out" data-aos-duration="1500">Prabin V P</h1>
+            <p class="lead mb-5 fw-light text-muted-custom" data-aos="fade-up" data-aos-delay="200">Video Editor | Beginner Film Director</p>
+            <div class="d-flex justify-content-center gap-4" data-aos="fade-up" data-aos-delay="400">
+                <a href="#portfolio" class="btn btn-custom btn-primary-custom">View Work</a>
+                <a href="#contact" class="btn btn-custom btn-outline-custom">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+                    <div class="about-img-wrapper">
+                        <img src="Self.jpeg" alt="Owner" class="img-fluid rounded-4 shadow-lg position-relative z-1">
+                    </div>
+                </div>
+                <div class="col-lg-6 offset-lg-1" data-aos="fade-left">
+                    <div class="glass-panel p-5 rounded-4">
+                        <h2 class="mb-4 display-5">Crafting Visual <span class="text-accent">Stories</span></h2>
+                        <h4 class="content">Creative & Visual Designer.</h4>
+                        <div class="text-muted-custom fs-5 fw-light">
+                            <p class="mb-4">Creative Video Editor and Multimedia Professional with a BA in Multimedia, focused on crafting engaging visual stories through editing, pacing, designing and sound design. Skilled in end-to-end production workflows, including pre-production planning, on-set coordination, and post-production execution. Able to handle projects independently or collaborate effectively within a team.</p>
+                            
+                            <!-- Personal Details Section -->
+                            <div class="row mt-4 pt-4" style="border-top: 1px solid var(--glass-border);">
+                                <div class="col-sm-6 mb-3">
+                                    <span class="d-block text-accent text-uppercase tracking-wide mb-1" style="font-size: 0.8rem;">Name</span>
+                                    <span class="fw-semibold" style="color: var(--text-color);">Prabin V P</span>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <span class="d-block text-accent text-uppercase tracking-wide mb-1" style="font-size: 0.8rem;">Email</span>
+                                    <span class="fw-semibold" style="color: var(--text-color);">prabinmonu2002@gmail.com</span>
+                                </div>
+                                <div class="col-sm-6 mb-3 mb-sm-0">
+                                    <span class="d-block text-accent text-uppercase tracking-wide mb-1" style="font-size: 0.8rem;">Location</span>
+                                    <span class="fw-semibold" style="color: var(--text-color);">Malappuram, Kerala</span>
+                                </div>
+                                <div class="col-sm-6">
+                                    <span class="d-block text-accent text-uppercase tracking-wide mb-1" style="font-size: 0.8rem;">Contact me</span>
+                                    <span class="fw-semibold" style="color: var(--text-color);">7902616009</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 d-flex gap-3 flex-wrap">
+                            <a href="Assests/CV PRABIN VP.pdf" target="_blank" class="btn-glowing-oval btn-solid-glow">Download CV</a>
+                            <a href="Assests/PRABIN V P - ADiRA Certificate.pdf" target="_blank" class="btn-glowing-oval btn-outline-glow">View My certificates</a>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <p class="tracking-wide text-accent mb-2">Journey</p>
+                <h2 class="display-5">Education & Experience</h2>
+            </div>
+
+            <div class="row g-5">
+                <!-- Education Column -->
+                <div class="col-md-6" data-aos="fade-left" data-aos-delay="200">
+                    <h3 class="mb-4 d-flex align-items-center gap-3">
+                        <i class="fas fa-graduation-cap text-accent"></i> Education
+                    </h3>
+                    <div class="glass-panel p-4 p-lg-5 rounded-4 h-100">
+                        
+                        <div class="timeline-item">
+                            <span class="timeline-date">Current (2025- )</span>
+                            <h5 class="fw-bold mb-1">Diploma In Digital Media Production</h5>
+                            <p class="text-muted-custom mb-2">EMMRC, CALICUT UNIVERSITY </p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="timeline-date">Completed  (2020- 2023)</span>
+                            <h5 class="fw-bold mb-1">Bachelor of Arts in Multimedia</h5>
+                            <p class="text-muted-custom mb-2">FAROOK COLLEGE, AUTONOMOUS, KOZHIKODE </p>
+                            <p class="small text-muted-custom mb-0">Foundational education establishing a strong base for higher studies and creative career paths.</p>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- Work Experience Column -->
+                <div class="col-md-6" data-aos="fade-right">
+                    <h3 class="mb-4 d-flex align-items-center gap-3">
+                        <i class="fas fa-briefcase text-accent"></i> Experience
+                    </h3>
+                    <div class="glass-panel p-4 p-lg-5 rounded-4 h-100">
+                        
+                        <div class="timeline-item">
+                            <h4 class="fw-bold mb-1">Case No.91/968</h4>
+                            <span class="timeline-date">Short Film</span>
+                            <p class="small text-muted-custom mb-0">Case No. 91/968 is a short film created as part of my undergraduate academic project, where I directed the complete production from concept development to final output. The project involved script writing, dialogue creation, visual storytelling, and overseeing the entire filmmaking process across pre-production, production, and post-production stages.
+            I was responsible for script visualization, shot division, directing actors, coordinating the crew, and supervising the editing process to ensure a cohesive final output. The project reflects my understanding of cinematic storytelling, production workflow, and creative execution in independent filmmaking.</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h4 class="fw-bold mb-1">Thirike</h4>
+                            <span class="timeline-date">Musical Album</span>
+                            <p class="small text-muted-custom mb-0">Thirike is a musical album produced by Farook College, where I worked as an Assistant Director, contributing to the overall production process and on-set coordination. I assisted in shot planning and scene execution, ensuring smooth workflow during production.
+                        My responsibilities included coordinating the cast and crew on set, maintaining shooting schedules, and ensuring continuity throughout the production process. This experience strengthened my understanding of teamwork, on-set management, and practical filmmaking workflows within a collaborative creative environment.</p>
+                    </div>
+
+                        <div class="timeline-item">
+                            <h4 class="fw-bold mb-1">Seed</h4>
+                            <span class="timeline-date">Malayalam Documentary</span>
+                            <p class="small text-muted-custom mb-0">SEED is a Malayalam documentary project in which I worked as both an Assistant Director and Sound Designer, contributing to the creative and technical aspects of the production. As an Assistant Director, I supported the overall production workflow by assisting with on-set coordination, shoot execution, and maintaining smooth communication between the crew and production team.
+                Alongside direction support, I handled sound design for the documentary, focusing on audio enhancement, ambient sound integration, and overall sound quality to support the visual narrative effectively. This project helped me strengthen my skills in documentary filmmaking, team coordination, and post-production sound work.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding alt-bg">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <p class="tracking-wide text-accent mb-2">Technical Proficiency</p>
+                <h2 class="display-5">My Arsenal</h2>
+            </div>
+            
+            <div class="row max-w-800 mx-auto" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-12 glass-panel p-5 rounded-4">
+                    
+                    <div class="skill-box mb-4">
+                        <div class="d-flex justify-content-between mb-2"><span>Premiere Pro</span><span>90%</span></div>
+                        <div class="progress"><div class="progress-bar" style="width: 90%;"></div></div>
+                    </div>
+                    
+                    <div class="skill-box mb-4">
+                        <div class="d-flex justify-content-between mb-2"><span>After Effect</span><span>85%</span></div>
+                        <div class="progress"><div class="progress-bar" style="width: 85%;"></div></div>
+                    </div>
+                    
+                    <div class="skill-box mb-4">
+                        <div class="d-flex justify-content-between mb-2"><span>Adobe Illustrator</span><span>80%</span></div>
+                        <div class="progress"><div class="progress-bar" style="width: 80%;"></div></div>
+                    </div>
+
+                    <div class="skill-box mb-4">
+                        <div class="d-flex justify-content-between mb-2"><span>PhotoShop</span><span>70%</span></div>
+                        <div class="progress"><div class="progress-bar" style="width: 70%;"></div></div>
+                    </div>
+
+                    <div class="skill-box mb-0">
+                        <div class="d-flex justify-content-between mb-2"><span>Blender</span><span>75%</span></div>
+                        <div class="progress"><div class="progress-bar" style="width: 75%;"></div></div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section-padding alt-bg">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <p class="tracking-wide text-accent mb-2">Recent Works</p>
+                <h2 class="display-5">Featured Projects</h2>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Project 1 -->
+                <div class="col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="portfolio-item position-relative">
+                        <img src="short.jpg" alt="Short Film" class="img-fluid w-100">
+                        
+                        <!-- Hover Actions Container -->
+                        <div class="portfolio-actions">
+                            <a href="https://youtu.be/pLAW7IRvpqk?si=OYnBADBEWAU-ZVXj" target="_blank" title="View Project"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Text outside and under the picture -->
+                    <div class="portfolio-info text-center mt-3">
+                        <h4 class="mb-1">CASE NO. 91/968</h4>
+                        <p class="text-muted-custom mb-0 text-uppercase tracking-wide">Short Film</p>
+                        <p class="text-purpose">Director</p>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="portfolio-item position-relative">
+                        <img src="arike.jpeg" alt="Thirike" class="img-fluid w-100">
+                        
+                        <!-- Hover Actions Container -->
+                        <div class="portfolio-actions">
+                            <a href="https://youtu.be/0kDW_x__w4w?si=7UrPc7NaPZ-oxu7u" target="_blank" title="View Video"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Text outside and under the picture -->
+                    <div class="portfolio-info text-center mt-3">
+                        <h4 class="mb-1">THIRIKE</h4>
+                        <p class="text-muted-custom mb-0 text-uppercase tracking-wide"> Farook College Album</p>
+                        <p class="text-purpose">Assistant Director</p>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="portfolio-item position-relative">
+                        <img src="seed.jpeg" alt="seed" class="img-fluid w-100">
+                        
+                        <!-- Hover Actions Container -->
+                        <div class="portfolio-actions">
+                            <a href="https://youtu.be/2v-hKarSynQ?si=h8Cl2ujyU0w9coJk" target="_blank" title="View video"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Text outside and under the picture -->
+                    <div class="portfolio-info text-center mt-3">
+                        <h4 class="mb-1">SEED</h4>
+                        <p class="text-muted-custom mb-0 text-uppercase tracking-wide">Documentary</p>
+                        <p class="text-purpose">Assistant Director & Sound Designer</p>
+                    </div>
+                </div>
+                
+                <!--project 4-->
+                <div class="col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="portfolio-item position-relative">
+                        <img src="cilma.jpg" alt="Thirike" class="img-fluid w-100">
+                        
+                        <!-- Hover Actions Container -->
+                        <div class="portfolio-actions">
+                            <a href="https://www.instagram.com/cilma_pictures?igsh=MW5ta2xiYTI2YzdyaA==" target="_blank" title="Visit page"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Text outside and under the picture -->
+                    <div class="portfolio-info text-center mt-3">
+                        <h4 class="mb-1">CILMA PICTURES</h4>
+                        <p class="text-muted-custom mb-0 text-uppercase tracking-wide"> Social media</p>
+                        <p class="text-purpose">Cinematography Works</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <p class="tracking-wide text-accent mb-2">Expertise</p>  
+                <h2 class="display-5">What I Do</h2>
+            </div>
+            
+            <div class="row g-4 text-center">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card glass-panel p-4 p-xl-5 rounded-4 h-100">
+                        <div class="icon-wrapper"><i class="fas fa-video"></i></div>
+                        <h5 class="mb-3">Video & Audio Editing</h5>
+                        <p class="small text-muted-custom mb-0">Crafting seamless visual and sound experiences through precise editing.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card glass-panel p-4 p-xl-5 rounded-4 h-100">
+                        <div class="icon-wrapper"><i class="fas fa-film"></i></div>
+                        <h5 class="mb-3">Cinematography</h5>
+                        <p class="small text-muted-custom mb-0">Capturing emotion, depth, and storytelling through cinematic visuals.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card glass-panel p-4 p-xl-5 rounded-4 h-100">
+                        <div class="icon-wrapper"><i class="fas fa-clapperboard"></i></div>
+                        <h5 class="mb-3">Direction & Shot Division</h5>
+                        <p class="small text-muted-custom mb-0">Planning impactful scenes with creative direction and visual composition.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card glass-panel p-4 p-xl-5 rounded-4 h-100">
+                        <div class="icon-wrapper"><i class="fas fa-pen-nib"></i></div>
+                        <h5 class="mb-3">Production Planning & Scheduling</h5>
+                        <p class="small text-muted-custom mb-0">Organizing creative workflows for smooth and efficient production.</p>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class="row g-4 text-center">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card glass-panel p-4 p-xl-5 rounded-4 h-100">
+                        <div class="icon-wrapper"><i class="fas fa-paintbrush"></i></div>
+                        <h5 class="mb-3">Designing</h5>
+                        <p class="small text-muted-custom mb-0">Creating engaging visual identities and digital creative assets.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card glass-panel p-4 p-xl-5 rounded-4 h-100">
+                        <div class="icon-wrapper"><i class="fas fa-file-pen"></i></div>
+                        <h5 class="mb-3">Storytelling through Editing</h5>
+                        <p class="small text-muted-custom mb-0">Shaping narratives through rhythm, pacing, and emotional flow.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card glass-panel p-4 p-xl-5 rounded-4 h-100">
+                        <div class="icon-wrapper"><i class="fas fa-fill-drip"></i></div>
+                        <h5 class="mb-3">Color Correction & Basic Grading</h5>
+                        <p class="small text-muted-custom mb-0">Enhancing mood and visual consistency with balanced cinematic tones.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card glass-panel p-4 p-xl-5 rounded-4 h-100">
+                        <div class="icon-wrapper"><i class="fas fa-file-audio"></i></div>
+                        <h5 class="mb-3">Audio Sync & Sound Designing</h5>
+                        <p class="small text-muted-custom mb-0">Building immersive experiences through synchronized audio and sound layers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <p class="tracking-wide text-accent mb-2">Get In Touch</p>
+                <h2 class="display-5">Let's Collaborate</h2>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8 glass-panel p-4 p-md-5 rounded-4" data-aos="fade-up" data-aos-delay="200">
+                    <form>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control custom-input" placeholder="Your Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="email" class="form-control custom-input" placeholder="Your Email" required>
+                            </div>
+                            <div class="col-12">
+                                <textarea class="form-control custom-input" rows="5" placeholder="Tell me about your project..." required></textarea>
+                            </div>
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit" class="btn btn-custom btn-primary-custom px-5 py-3 w-100">Send Message <i class="fas fa-paper-plane ms-2"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <div class="social-links text-center mt-5 pt-4 border-top border-secondary">
+                        <a href="https://www.instagram.com/prabin_parameswaran?igsh=Y2ozemI4aWFlcndj" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/7902616009" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 glass-nav">
+        <div class="container">
+            <p class="mb-0 text-muted-custom fw-light">&copy; 2026 Prabin V P. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll Top Button -->
+    <button id="scrollTopBtn" class="scroll-top-btn"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Video Modal -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content glass-panel border-0 bg-transparent shadow-none">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal" aria-label="Close" style="filter: drop-shadow(0 0 5px rgba(0,0,0,0.8));"></button>
+                    <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-lg">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video preview" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Preloader Fade Out
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 600);
+            });
+
+            // 2. Initialize AOS (Animate On Scroll)
+            AOS.init({
+                duration: 900,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                once: true,
+                offset: 50
+            });
+
+            // 3. Dark/Light Mode Toggle
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const body = document.body;
+            const icon = themeToggleBtn.querySelector('i');
+
+            themeToggleBtn.addEventListener('click', () => {
+                body.classList.toggle('light-mode');
+                
+                if (body.classList.contains('light-mode')) {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                } else {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                }
+            });
+
+            // 4. Scroll to Top Button
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    scrollTopBtn.style.display = 'block';
+                } else {
+                    scrollTopBtn.style.display = 'none';
+                }
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // 5. Auto-close mobile navbar on link click
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navbarCollapse = document.getElementById('navbarNav');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navbarCollapse.classList.contains('show')) {
+                        let bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                        bsCollapse.hide();
+                    }
+                });
+            });
+            
+            // 6. Navbar Background on Scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.style.padding = '10px 0';
+                    navbar.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+                } else {
+                    navbar.style.padding = '15px 0';
+                    navbar.style.boxShadow = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
